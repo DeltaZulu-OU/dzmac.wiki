@@ -1,4 +1,4 @@
-# dzmac Help (TMAC-Derived)
+# dzmac Help
 
 This help content is adapted from the original TMAC help and limited to features currently supported by **dzmac**.
 
@@ -113,3 +113,9 @@ The following TMAC help topics are intentionally out of scope for the current dz
 - Internet Explorer / HTTP proxy management (`-pxy` and GUI proxy settings)
 - Preset import/export or preset-file workflows (`.tpf`, `-f`, `-p`)
 - TMAC installer command-line help topics
+
+## Notes
+
+The content is derived from [TMAC Help Page](https://technitium.com/tmac/help.html).
+
+
