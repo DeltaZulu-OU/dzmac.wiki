@@ -2,6 +2,32 @@
 
 This help content is adapted from the original TMAC help and limited to features currently supported by **dzmac**.
 
+## What is dzmac?
+
+**dzmac** allows you to change, or spoof, the Media Access Control (MAC) address of a Network Interface Card (NIC) instantly. It provides a simple user interface and shows practical information about each NIC available on the machine.
+
+Every NIC has a manufacturer-assigned MAC address hard coded into its hardware. Windows drivers normally use that address for Ethernet and LAN access. dzmac can set a new MAC address for the NIC so that Windows uses the configured value instead of the original hardware address.
+
+For the current milestone, dzmac focuses on Windows 10 and Windows 11 on 64-bit systems.
+
+## How does dzmac work?
+
+dzmac works by writing a value into the Windows registry.
+
+When a network adapter is enabled, Windows checks for the `NetworkAddress` registry value under:
+
+```text
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}\[adapter-id]
+````
+
+If the value exists, Windows uses it as the MAC address. If it does not exist, Windows uses the original hardware MAC address provided by the manufacturer.
+
+Some network adapter drivers also expose this capability directly in the advanced settings of the adapter properties in Windows Device Manager.
+
+## Why would someone use dzmac?
+
+dzmac is useful when you need to test, validate, or temporarily change the MAC address presented by a network adapter. It is especially practical for administrators, lab users, and security professionals who need to work with adapter identity changes quickly and repeatedly.
+
 ## How to change the MAC address of a network connection
 
 1. Select the target network connection in the main list.
@@ -11,14 +37,16 @@ This help content is adapted from the original TMAC help and limited to features
 5. Optional: enable automatic adapter reset/restart to apply changes.
 6. Click **Change Now!**.
 
-## Why does setting the first octet to `02` help with some Wi-Fi MAC changes?
-
-Some wireless adapter drivers may reject MAC changes unless the address is marked as [locally administered](https://en.wikipedia.org/wiki/MAC_address#IEEE_802c_local_MAC_address_usage). Setting the first octet to `02` sets the local-administered bit (for example, `02:11:22:33:44:55`), which often works as a practical workaround on adapters that ignore other values. Use the `Use '02' as first octet of MAC address` checkbox to do it on GUI or `-r02` on CLI. If the change still does not appear, manually disable and re-enable the adapter (or use`-re`) and verify the active MAC again.
-
 ## How to restore the original MAC address
 
 1. Select the target network connection.
 2. In **Change MAC Address**, click **Restore Original**.
+
+## Why does setting the first octet to `02` help with some Wi-Fi MAC changes?
+
+Some wireless adapter drivers may reject MAC changes unless the address is marked as [locally administered](https://en.wikipedia.org/wiki/MAC_address#IEEE_802c_local_MAC_address_usage). Setting the first octet to `02` sets the local-administered bit, for example `02:11:22:33:44:55`, which often works as a practical workaround on adapters that ignore other values.
+
+Use the `Use '02' as first octet of MAC address` checkbox in the GUI or `-r02` on the CLI. If the change still does not appear, manually disable and re-enable the adapter, or use `-re`, and verify the active MAC again.
 
 ## How to enable/disable a network connection
 
@@ -27,8 +55,8 @@ Some wireless adapter drivers may reject MAC changes unless the address is marke
 
 ## How to refresh the network connection list
 
-- Use **Options > Refresh**, or
-- Press **F5**.
+* Use **Options > Refresh**, or
+* Press **F5**.
 
 ## How to enable/disable DHCPv4 on a connection
 
@@ -42,6 +70,26 @@ Some wireless adapter drivers may reject MAC changes unless the address is marke
 1. Select the network connection.
 2. Use **Action > DHCPv4 > Release IP** or **Renew IP**.
 3. Wait for the operation to complete.
+
+## Can dzmac update the network card vendor list?
+
+Yes. dzmac includes a vendor list update feature so you can download the latest vendor data, or OUI data, from IEEE.
+
+## Can dzmac configure any network adapter completely?
+
+For the current milestone, dzmac supports the currently implemented MAC and IPv4-related operations exposed by the GUI and CLI. The original TMAC description refers to broader adapter and preset capabilities, but dzmac only documents and supports the features listed in this help page.
+
+## Can dzmac use presets or IPv6 configuration?
+
+No, not in the current milestone.
+
+The source material mentions enhanced network configuration presets, preset-file workflows, and IPv6 support. These are intentionally out of scope for the current dzmac milestone and are not currently supported.
+
+## Are there any adapters whose MAC address dzmac cannot change?
+
+Yes. dzmac cannot change the MAC address of a Microsoft Network Bridge.
+
+A Network Bridge automatically uses the original MAC address of the first NIC added to the bridge, with the first octet set to `0x02`.
 
 ## Command-line interface (CLI)
 
@@ -105,6 +153,10 @@ dzmac -n "Ethernet" -rl
 dzmac -n "Ethernet" -rn
 ```
 
+## Does the CLI expose all dzmac features?
+
+The original TMAC description states that command-line options expose the entire software functionality, including presets. In dzmac, the CLI exposes the currently supported dzmac feature set documented on this page. Unsupported preset, IPv6, proxy, and installer-related TMAC topics are intentionally excluded.
+
 ## Features intentionally not supported in dzmac
 
 The following TMAC help topics are intentionally out of scope for the current dzmac milestone:
@@ -116,6 +168,4 @@ The following TMAC help topics are intentionally out of scope for the current dz
 
 ## Notes
 
-The content is derived from [TMAC Help Page](https://technitium.com/tmac/help.html).
-
-
+The content is derived from [TMAC Help Page](https://technitium.com/tmac/help.html), but adjusted to reflect the currently supported dzmac feature set only.
