@@ -166,6 +166,11 @@ The following TMAC help topics are intentionally out of scope for the current dz
 - Preset import/export or preset-file workflows (`.tpf`, `-f`, `-p`)
 - TMAC installer command-line help topics
 
+
+## My problem is not listed above
+
+DZMAC writes logs to Windows Event logs. Review the logs to troubleshoot the problem. It may be either hardware, firmware or the driver that does not allow MAC address changes. But for more details, logs are your best resource. Check the [Event Log Catalog](https://github.com/zbalkan/dzmac/wiki/Event-Log-Catalog) page for a clearer understanding.
+
 ## Notes
 
 The content is derived from [TMAC Help Page](https://technitium.com/tmac/help.html), but adjusted to reflect the currently supported dzmac feature set only.
