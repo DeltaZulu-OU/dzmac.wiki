@@ -77,13 +77,11 @@ Yes. dzmac includes a vendor list update feature so you can download the latest 
 
 ## Can dzmac configure any network adapter completely?
 
-For the current milestone, dzmac supports the currently implemented MAC and IPv4-related operations exposed by the GUI and CLI. The original TMAC description refers to broader adapter and preset capabilities, but dzmac only documents and supports the features listed in this help page.
+dzmac supports the currently implemented MAC and IPv4-related operations exposed by the GUI and CLI. Similar to the original TMAC, dzmac supports adapter and preset capabilities.
 
 ## Can dzmac use presets or IPv6 configuration?
 
-No, not in the current milestone.
-
-The source material mentions enhanced network configuration presets, preset-file workflows, and IPv6 support. These are intentionally out of scope for the current dzmac milestone and are not currently supported.
+No, not in the current milestone. IPv6 and DHCPv6 are not planned.
 
 ## Are there any adapters whose MAC address dzmac cannot change?
 
@@ -155,7 +153,7 @@ dzmac -n "Ethernet" -rn
 
 ## Does the CLI expose all dzmac features?
 
-The original TMAC description states that command-line options expose the entire software functionality, including presets. In dzmac, the CLI exposes the currently supported dzmac feature set documented on this page. Unsupported preset, IPv6, proxy, and installer-related TMAC topics are intentionally excluded.
+The original TMAC description states that command-line options expose the entire software functionality, including presets. In dzmac, the CLI exposes the currently supported dzmac feature set documented on this page. Unsupported IPv6, proxy, and installer-related TMAC topics are intentionally excluded.
 
 ## Features intentionally not supported in dzmac
 
@@ -163,7 +161,6 @@ The following TMAC help topics are intentionally out of scope for the current dz
 
 - DHCPv6 management (`-h6`, `-rl6`, `-rn6`, and other IPv6 write operations)
 - Internet Explorer / HTTP proxy management (`-pxy` and GUI proxy settings)
-- Preset import/export or preset-file workflows (`.tpf`, `-f`, `-p`)
 - TMAC installer command-line help topics
 
 
