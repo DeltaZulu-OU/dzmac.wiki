@@ -71,6 +71,20 @@ Use the `Use '02' as first octet of MAC address` checkbox in the GUI or `-r02` o
 2. Use **Action > DHCPv4 > Release IP** or **Renew IP**.
 3. Wait for the operation to complete.
 
+## I cannot see my wireless card on the list of adapters
+
+Most of the time it is a driver or misconfiguration issue. Open Event Viewer, and select Application on the tree left-hand side. Filter logs for provider name of `dzmac`. Within the listed logs, find the last Event ID 33219. It must have this note in the message:
+
+```plaintext
+Uncatalogued diagnostic event.
+
+Event: adapter_discovery_inventory
+```
+
+If you see your wireless adapter in the `ignoredAdapters` list, it is an indicator. Open Device Management, find `Network adapters` on the tree, and under it, find your wireless adapter. Disable and re-enable the adapter. If it does not work, it would require a driver reinstallation.
+
+**Beware of the risks of uninstallation of the driver.** While default Windows installation has basic drivers for most devices, it may be possible that you can lose your wireless connectivity and find alternative ways (connect via ethernet cable or offline driver install) to fix it.
+
 ## Can dzmac update the network card vendor list?
 
 Yes. dzmac includes a vendor list update feature so you can download the latest vendor data, or OUI data, from IEEE.
